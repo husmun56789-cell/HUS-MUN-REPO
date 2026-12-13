@@ -153,7 +153,7 @@ export const links = {
     {
       label: 'Background Guides',
       note: 'Study guides for every committee, in one Google Drive folder',
-      url: 'https://drive.google.com/drive/folders/1oBsLBu8N2NKDuCooyZULl0hATpdGj4k3e',
+      url: 'https://drive.google.com/drive/folders/1oBsLBu8N2NKDuCooyZULl0hATpdGj4k3?usp=sharing',
     },
   ],
   whatsappGroups: [
