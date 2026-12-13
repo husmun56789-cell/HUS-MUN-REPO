@@ -1,7 +1,7 @@
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { links } from '../data/committees';
+import { links, type LinkCard } from '../data/committees';
 import { colors, fonts, space, webOnly } from '../theme';
 import { ExternalButton } from './ExternalButton';
 import { Divider } from './Ornament';
@@ -9,16 +9,22 @@ import { useViewport } from '../hooks/useViewport';
 
 // Two equal cards, one per registration form.
 export function RegistrationCards() {
+  return <LinkCards cards={links.registration} cta="Register Now" />;
+}
+
+// A row of equal cards, each with a note and a button to an outside link.
+// They stack on phones.
+export function LinkCards({ cards, cta }: { cards: LinkCard[]; cta: string }) {
   const { width } = useViewport();
   const stacked = width < 700;
   return (
-    <View style={[styles.regRow, stacked && styles.regRowStacked]}>
-      {links.registration.map((r) => (
+    <View style={[styles.regRow, stacked && styles.regRowStacked, cards.length === 1 && styles.regRowSingle]}>
+      {cards.map((r) => (
         <View key={r.label} style={[styles.regCard, !stacked && styles.regCardWide]}>
           <Text style={styles.regLabel}>{r.label}</Text>
           <Divider width={120} />
           <Text style={styles.regNote}>{r.note}</Text>
-          <ExternalButton url={r.url} label="Register Now" solid />
+          <ExternalButton url={r.url} label={cta} solid />
         </View>
       ))}
     </View>
@@ -52,6 +58,7 @@ export function CountryMatrixCallout() {
 const styles = StyleSheet.create({
   regRow: { alignSelf: 'center', width: '100%', maxWidth: 820, flexDirection: 'row', gap: space.md },
   regRowStacked: { flexDirection: 'column' },
+  regRowSingle: { maxWidth: 520 },
   regCard: {
     alignItems: 'center',
     gap: space.md,

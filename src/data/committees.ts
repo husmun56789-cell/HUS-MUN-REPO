@@ -149,7 +149,23 @@ export const links = {
   // Read-only, chrome-free view of the same sheet for embedding on the web.
   countryMatrixEmbed:
     'https://docs.google.com/spreadsheets/d/1b66ag5KnXhMrNDgsgPqUWY4UpQWKEnZipHK2PTL0RJo/preview?gid=602051092',
+  backgroundGuides: [
+    {
+      label: 'Background Guides',
+      note: 'Study guides for every committee, in one Google Drive folder',
+      url: 'https://drive.google.com/drive/folders/1oBsLBu8N2NKDuCooyZULl0hATpdGj4k3e',
+    },
+  ],
+  whatsappGroups: [
+    {
+      label: 'Committee WhatsApp Groups',
+      note: 'Join to get updates and talk with the rest of your committee',
+      url: 'https://chat.whatsapp.com/LMDYsffZ5KqFlHKJThLunk',
+    },
+  ],
 };
+
+export type LinkCard = { label: string; note: string; url: string };
 
 export const findCommittee = (id: string | undefined) =>
   committees.find((c) => c.id === id);

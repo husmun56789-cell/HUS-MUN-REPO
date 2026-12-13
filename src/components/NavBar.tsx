@@ -13,18 +13,19 @@ const items: NavItem[] = [
   { label: 'Schedule', href: '/schedule', match: (p) => p.startsWith('/schedule') },
   { label: 'Code of Conduct', href: '/code-of-conduct', match: (p) => p.startsWith('/code-of-conduct') },
   { label: 'Country Matrix', href: '/country-matrix', match: (p) => p.startsWith('/country-matrix') },
+  { label: 'Background Guides', href: '/background-guides', match: (p) => p.startsWith('/background-guides') },
+  { label: 'WhatsApp Groups', href: '/whatsapp-groups', match: (p) => p.startsWith('/whatsapp-groups') },
 ];
 
-// Site-wide top bar. Wide screens: emblem left, links and Register right.
-// Phones: emblem and Register on one row, the page links centred beneath.
+// Site-wide top bar: emblem and Register on one row, the page links centred
+// beneath (there are too many links to share a row with the emblem).
 export function NavBar() {
   const { width } = useViewport();
   const pathname = usePathname();
-  const compact = width < 1000;
   const gutter = width < 600 ? space.md : space.lg;
 
   const links = (
-    <View style={[styles.links, compact && styles.linksCompact]}>
+    <View style={styles.links}>
       {items.map((item) => (
         <NavLink key={item.label} item={item} active={item.match(pathname)} compact={width < 420} />
       ))}
@@ -41,10 +42,9 @@ export function NavBar() {
               <Text style={styles.brandText}>HUSMUN</Text>
             </Pressable>
           </Link>
-          {!compact && links}
           <RegisterButton active={pathname.startsWith('/register')} />
         </View>
-        {compact && links}
+        {links}
       </View>
     </View>
   );
@@ -105,8 +105,7 @@ const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   logo: { width: 44, height: 44 },
   brandText: { fontFamily: fonts.display, fontSize: 18, letterSpacing: 3, color: colors.ivory },
-  links: { flex: 1, flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: space.lg },
-  linksCompact: { flex: 0, justifyContent: 'center', flexWrap: 'wrap', columnGap: space.md, rowGap: space.xs },
+  links: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', columnGap: space.md, rowGap: space.xs },
   link: {
     paddingVertical: 4,
     fontFamily: fonts.displayRegular,
