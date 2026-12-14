@@ -75,7 +75,7 @@ export const committees: Committee[] = [
     agenda:
       'ESS-II — The Situation in Hungary',
     freezeDate: '4th November 1956',
-    brief: { intro: 'Explores the intersection of environmental protection, economic development, and international responsibility. From climate change and renewable energy to resource management and biodiversity, this committee is a great choice for delegates interested in sustainability, global cooperation, and finding practical solutions to challenges that affect the planet.' },
+    brief: { intro: 'Examines the role of the United Nations in addressing international conflicts, maintaining global peace, and upholding the principles of the UN Charter. This committee challenges delegates to navigate complex diplomatic tensions, debate international responsibility, and develop solutions through multilateral cooperation.' },
     emblem: require('../../assets/images/committees/unga.png'),
   },
   {
